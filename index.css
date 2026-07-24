@@ -30,7 +30,6 @@
     min-height: 380px;
     padding: 10px;
     margin: 10px;
-    background: #f0f0f0;
     box-sizing: border-box;
 }
 
@@ -48,4 +47,9 @@
     height: 150px;
     object-fit: cover;
     padding: 0;
+}
+
+.filter-btn {
+    margin: 10px;
+    cursor: pointer;
 }

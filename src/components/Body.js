@@ -1,20 +1,51 @@
 import RestaurantCard from "./RestaurantCard";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import resList from "../utils/mockData";
+import Shimmer from "./Shimmer";
 
 const Body = () => {
-    let [restaurantList, setRestaurantList] = useState(resList)
-    return (
+    let [restaurantList, setRestaurantList] = useState([])
+    let [searchText, setSearchText] = useState("")
+    let [filteredRestaurant, setFilteredRestaurant] = useState([])
+
+    useEffect(()=>{
+        fetchData()
+    },[])
+
+    const fetchData = async () => {
+        const data = await fetch("https://namastedev.com/api/v1/listRestaurants");
+        const json = await data.json()
+        setRestaurantList(json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants)
+        setFilteredRestaurant(json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants)
+    }
+
+    console.log("Body rendered");
+    if(restaurantList.length === 0){
+        return <Shimmer />
+    }
+    return restaurantList.length === 0 ? (<Shimmer />) : 
+    (
         <div className="body">
             <div className="filter">
+                <div className="search">
+                    <input type="text" className="search-box" value={searchText} onChange={(e)=>{
+                        setSearchText(e.target.value)
+                    }} />
+                    <button onClick={()=>{
+                        // setSearchText(searchText)
+                        const filteredRestaurantsList = restaurantList.filter((res)=> res.info.name.includes(searchText))
+                        setFilteredRestaurant(filteredRestaurantsList)
+                        // console.log(searchText)
+                    }}>Search</button>
+                </div>
                 <button className="filter-btn" 
                 onClick={()=> {
-                    const filteredList = restaurantList.filter(res => res.data.avgRating > 4)
+                    const filteredList = restaurantList.filter(res => res.info.avgRating > 4)
                     setRestaurantList(filteredList)
                 }}>Top Rated Restaurants</button>
             </div>
             <div className='res-container'>
-                {restaurantList.map(restaurant => <RestaurantCard key={restaurant?.data?.id} resData={restaurant.data}/>)}
+                {filteredRestaurant.map(restaurant => <RestaurantCard key={restaurant?.info?.id} resData={restaurant}/>)}
             </div>
         </div>
     )

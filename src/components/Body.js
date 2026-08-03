@@ -2,6 +2,7 @@ import RestaurantCard from "./RestaurantCard";
 import { useEffect, useState } from "react";
 import resList from "../utils/mockData";
 import Shimmer from "./Shimmer";
+import { Link } from "react-router-dom";
 
 const Body = () => {
     let [restaurantList, setRestaurantList] = useState([])
@@ -13,7 +14,7 @@ const Body = () => {
     },[])
 
     const fetchData = async () => {
-        const data = await fetch("https://namastedev.com/api/v1/listRestaurants");
+        const data = await fetch("https://corsproxy.io/?https://namastedev.com/api/v1/listRestaurants");
         const json = await data.json()
         setRestaurantList(json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants)
         setFilteredRestaurant(json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants)
@@ -45,7 +46,8 @@ const Body = () => {
                 }}>Top Rated Restaurants</button>
             </div>
             <div className='res-container'>
-                {filteredRestaurant.map(restaurant => <RestaurantCard key={restaurant?.info?.id} resData={restaurant}/>)}
+                {filteredRestaurant.map(restaurant => <Link key={restaurant?.info?.id} to={"/restaurants/"+restaurant?.info?.id}><RestaurantCard resData={restaurant}/>
+                </Link>)}
             </div>
         </div>
     )

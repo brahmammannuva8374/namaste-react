@@ -3,9 +3,12 @@ import Header from './components/Header';
 import Body from './components/Body';
 import {createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom';
 import About from './components/About';
-import Contact from './components/Contact';
+// import Contact from './components/Contact';
 import Error from './components/Error';
 import RestaurantMenu from './components/RestaurantMenu';
+import {lazy, Suspense} from 'react';
+
+const Contact = lazy(()=> import('./components/Contact'));
 
 /**
  * Header
@@ -42,7 +45,7 @@ const appRouter = createBrowserRouter([
         children: [
             {path: "/", element: <Body />},
             {path: "/about", element: <About />},
-            {path: "/contact", element: <Contact />},
+            {path: "/contact", element: <Suspense fallback={<h1>Loading</h1>}><Contact /></Suspense>},
             {path: "/restaurants/:resId", element: <RestaurantMenu />}
         ]
     }

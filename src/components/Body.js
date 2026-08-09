@@ -28,24 +28,24 @@ const Body = () => {
     (
         <div className="body">
             <div className="filter">
-                <div className="search">
-                    <input type="text" className="search-box" value={searchText} onChange={(e)=>{
+                <div className="flex flex-row gap-4">
+                    <input type="text" className="border-2 m-2 h-8" value={searchText} onChange={(e)=>{
                         setSearchText(e.target.value)
                     }} />
-                    <button onClick={()=>{
+                    <button className="border-2 w-16 h-8 m-2" onClick={()=>{
                         // setSearchText(searchText)
                         const filteredRestaurantsList = restaurantList.filter((res)=> res.info.name.includes(searchText))
                         setFilteredRestaurant(filteredRestaurantsList)
                         // console.log(searchText)
                     }}>Search</button>
                 </div>
-                <button className="filter-btn" 
+                <button className="bg-grey-400 m-2 p-2 border-2 hover:cursor-pointer" 
                 onClick={()=> {
                     const filteredList = restaurantList.filter(res => res.info.avgRating > 4)
                     setRestaurantList(filteredList)
                 }}>Top Rated Restaurants</button>
             </div>
-            <div className='res-container'>
+            <div className='border-2 flex flex-wrap'>
                 {filteredRestaurant.map(restaurant => <Link key={restaurant?.info?.id} to={"/restaurants/"+restaurant?.info?.id}><RestaurantCard resData={restaurant}/>
                 </Link>)}
             </div>

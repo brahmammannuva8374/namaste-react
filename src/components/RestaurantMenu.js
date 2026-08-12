@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
+import { CDN_URL } from "../utils/constant";
+import Shimmer from "./Shimmer";
+import ItemsCategory from "./ItemsCategory";
 
 const RestaurantMenu = () => {
-    let [menu, setMenu] = useState([]);
     let [name, setName] = useState("");
+    let [itemCategory, setItemCategory] = useState("")
+    let [showIndex, setShowIndex] = useState(null)
     const params = useParams();
-    console.log(params)
 
     useEffect(() => {
         getMenu();
@@ -14,22 +17,26 @@ const RestaurantMenu = () => {
     const getMenu = async () => {
         const data = await fetch("https://corsproxy.io/?https://namastedev.com/api/v1/listRestaurantMenu/" + params.resId);
         const json = await data.json();
-        console.log(json)
-        console.log(json?.data?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards[1]?.card?.card?.itemCards)
-        setMenu(json?.data?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards[1]?.card?.card?.itemCards)
+        setItemCategory(json?.data?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards)
         setName(json?.data?.cards[2]?.card?.card?.info?.name)
     }
 
+    if(itemCategory.length === 0){
+        return <Shimmer />
+    }
+
     return (
-        <div>
-            <h1>{name}</h1>
-            <h2> Menu </h2>
-            <ul>
-                {menu.map(item => <li key={item?.card?.info?.id}>{item?.card?.info?.name} - Rs. {item?.card?.info?.price/100}</li>)}
-                {/* <li>Biryani</li>
-                <li>Burgers</li>
-                <li>Diet Coke</li> */}
-            </ul>
+        <div className="flex justify-center items-center">
+            <div className="w-8/12 my-4">
+                <h1 className="font-bold text-2xl">{name}</h1>
+                <ul className= "bg-gray-100 my-4">
+                    {itemCategory?.filter((item, index) => item?.card?.card["@type"].includes("ItemCategory")).map((item, index) => <li key={item?.card?.card?.title} className="border-b-2">
+                        <ItemsCategory category={item?.card?.card} show={index === showIndex ? true : false} 
+                            setShowIndex={()=>setShowIndex(index)} 
+                        />
+                    </li>)}
+                </ul>
+            </div>
         </div>
     )
 }

@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
 import { LOGO_URL } from "../utils/constant";
-import { useState } from "react";
+import { useContext, useState } from "react";
+import UserContext from "../utils/UserContext";
 export const Header = () => {
     const [btnName, setBtnNmae] = useState("Login")
+    const {loggedInUser} = useContext(UserContext)
     return (
-        <div className="flex flex-row border-2 height-16 gap-4 justify-between bg-gray-200 shadow-lg">
+        <div className="flex flex-row border-2 height-16 gap-4 items-center justify-between bg-green-200 shadow-lg">
             <div className="h-32 w-32">
-                <img className='m-2' src={LOGO_URL}/>
+                <img className='m-2 rounded-xl' src={LOGO_URL}/>
             </div>
             <div className="flex items-center">
                 <ul className="flex p-4 gap-4">
@@ -23,6 +25,7 @@ export const Header = () => {
                     <button className="login" onClick={()=>{
                         btnName === "Login" ? setBtnNmae("Logout") : setBtnNmae("Login")
                     }} >{btnName}</button>
+                    <li>{loggedInUser}</li>
                 </ul>
             </div>
         </div>

@@ -6,7 +6,8 @@ import About from './components/About';
 // import Contact from './components/Contact';
 import Error from './components/Error';
 import RestaurantMenu from './components/RestaurantMenu';
-import {lazy, Suspense} from 'react';
+import {lazy, Suspense, useEffect, useState} from 'react';
+import UserContext from './utils/UserContext';
 
 const Contact = lazy(()=> import('./components/Contact'));
 
@@ -32,11 +33,20 @@ const Contact = lazy(()=> import('./components/Contact'));
  */
 
 const AppLayout = () => {
+    const [userName, setUserName] = useState()
+    useEffect(()=>{
+        const data = {
+            loggedInUser: "Venkata"
+        }
+        setUserName(data.loggedInUser)
+    },[])
     return (
-        <div className="app">
-            <Header/>
-            <Outlet />
-        </div>
+        <UserContext.Provider value={{loggedInUser: userName, setUserName}}>
+            <div className="app">
+                    <Header/>
+                <Outlet />,
+            </div>
+        </UserContext.Provider>
     )
 }
 

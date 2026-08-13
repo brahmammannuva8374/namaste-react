@@ -2,9 +2,13 @@ import { Link } from "react-router-dom";
 import { LOGO_URL } from "../utils/constant";
 import { useContext, useState } from "react";
 import UserContext from "../utils/UserContext";
+import { useSelector } from "react-redux";
 export const Header = () => {
     const [btnName, setBtnNmae] = useState("Login")
     const {loggedInUser} = useContext(UserContext)
+    // subscribing to the store using a selector
+    const cartItems = useSelector((store)=> store.cart.items)
+    console.log(cartItems)
     return (
         <div className="flex flex-row border-2 height-16 gap-4 items-center justify-between bg-green-200 shadow-lg">
             <div className="h-32 w-32">
@@ -21,7 +25,7 @@ export const Header = () => {
                     <li>
                        <Link to="/contact">Contact Us</Link>
                     </li>
-                    <li>Cart</li>
+                    <li className="font-bold"><Link to = "/cart">Cart ({cartItems.length} items)</Link></li>
                     <button className="login" onClick={()=>{
                         btnName === "Login" ? setBtnNmae("Logout") : setBtnNmae("Login")
                     }} >{btnName}</button>

@@ -32,3 +32,17 @@ useState() - super powerful state variable in state
 useEffect() - 
 
 - whenever state variable updates, react rerenders the component
+
+# Redux
+- Install @reduxjs/toolkit and react-redux
+- Build our store
+- Connect our store to app
+- Slice (cartSlice)
+- dispatch(action)
+- selector
+
+
+# Types of testing (developer)
+- Unit testing
+- Integration testing
+- End to end testing

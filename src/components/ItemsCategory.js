@@ -1,5 +1,5 @@
 import { useState } from "react";
-import ItemsList from "./ItemsList";
+import ItemsList from "../components/ItemsList";
 
 const ItemsCategory = ({category, show, setShowIndex}) => {
     const { title, itemCards } = category
@@ -15,7 +15,7 @@ const ItemsCategory = ({category, show, setShowIndex}) => {
             </div>
             <div>
                 <ul>
-                    {show && itemCards.map(item => <li key={item?.card?.info?.id} className="h-25 border-2 m-2 hover:shadow-2xl rounded-2xl">
+                    {show && itemCards.map(item => <li key={item?.card?.info?.id} className="h-36 border-2 m-2 hover:shadow-2xl rounded-2xl">
                         <ItemsList card={item}/>
                     </li>)}
                 </ul>
